@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Values from the Recipe Calculator design system (tokens.json). */
+:root {
+  color-scheme: light dark;
+  --paper: #fbf6ee;
+  --card: #fffdf9;
+  --well: #f3eadc;
+  --ink: #2e2019;
+  --ink-muted: #6b574a;
+  --line: #e6d9c6;
+  --line-strong: #937968;
+  --primary: #a93f27;
+  --on-primary: #fffdf9;
+  --primary-soft: #f8e3d9;
+  --herb: #47632f;
+  --herb-soft: #e7eed9;
+  --saffron: #7a4f00;
+  --saffron-soft: #fbebc4;
+  --danger: #9b1c31;
+  --on-danger: #fffdf9;
+  --danger-soft: #f8dee1;
+  --scrim: rgba(46, 32, 25, 0.5);
+  --raised-shadow: 0 12px 32px rgba(74, 45, 28, 0.2);
+  --card-shadow: 0 1px 2px rgba(74, 45, 28, 0.08), 0 4px 16px rgba(74, 45, 28, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1512;
+    --card: #271e19;
+    --well: #332721;
+    --ink: #f6ede2;
+    --ink-muted: #c4b0a0;
+    --line: #44362d;
+    --line-strong: #8f7768;
+    --primary: #f08a6c;
+    --on-primary: #2a0f07;
+    --primary-soft: #4a261c;
+    --herb: #a9c989;
+    --herb-soft: #2f3a22;
+    --saffron: #f0c268;
+    --saffron-soft: #463410;
+    --danger: #ff9aa2;
+    --on-danger: #33070d;
+    --danger-soft: #4c2026;
+    --scrim: rgba(10, 6, 4, 0.66);
+    --raised-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-herb: var(--herb);
+  --color-herb-soft: var(--herb-soft);
+  --color-saffron: var(--saffron);
+  --color-saffron-soft: var(--saffron-soft);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-scrim: var(--scrim);
+  --shadow-raised: var(--raised-shadow);
+  --shadow-card: var(--card-shadow);
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --spacing-touch: 44px;
+  --font-display: var(--font-fraunces), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", serif;
+  --font-sans: var(--font-nunito), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui,
+    sans-serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* A quick second tap on a button must not zoom the page. */
+button,
+a,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+:where(button, input, textarea, a):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}

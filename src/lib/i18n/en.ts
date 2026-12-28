@@ -1,0 +1,99 @@
+/** English interface text. `zh.ts` must have the same entries. */
+
+const count = (n: number) => (n === 1 ? "1 ingredient" : `${n} ingredients`);
+
+export const en = {
+  appName: "Recipe Calculator",
+  dateLocale: "en-GB",
+  language: "Language",
+  back: "Back",
+
+  // Home
+  newRecipe: "New recipe",
+  search: "Search saved recipes",
+  searchPlaceholder: "Search by title",
+  noRecipes: "No saved recipes yet",
+  noRecipesHint: "Paste an ingredient list to start your first one.",
+  noMatch: "No recipes match",
+  savedMeta: (ingredients: number, date: string) => `${count(ingredients)} · Updated ${date}`,
+  delete: "Delete",
+  deleteLabel: (title: string) => `Delete ${title}`,
+  deleteTitle: "Delete this recipe?",
+  deleteBody: (title: string) =>
+    `"${title}" will be removed from this browser. This can't be undone.`,
+  cancel: "Cancel",
+
+  // Recipe
+  edit: "Edit recipe",
+  notFound: "Recipe not found",
+  notFoundHint: "It may have been deleted, or saved in another browser.",
+  pageNotFound: "Page not found",
+  goHome: "Go to saved recipes",
+  multiply: "Multiply recipe",
+  customFactor: "Custom",
+  customFactorLabel: "Custom factor",
+  scaledTo: "Scaled to",
+  reset: "Reset",
+  notScaled: "not scaled",
+  amountLabel: (name: string) => `Amount of ${name}`,
+  notes: "Notes",
+
+  // Sharing
+  share: "Share",
+  sharedHint: "Shared with you. Press Save to keep it.",
+  saved: "Saved to this browser",
+  alreadySaved: "Already in your saved recipes",
+  sharesOriginalTitle: "Sharing original amounts",
+  sharesOriginal: (factor: string) => `The link does not include your ${factor}× scaling.`,
+  linkCopied: "Link copied",
+  linkCopiedHint: "Anyone with it can open this recipe.",
+  copyManually: "Copy this link",
+  tooLongTitle: "This link is too long",
+  tooLongDropNotes: "Some apps would cut it off. You can share it without the notes.",
+  tooLong: "Some apps would cut it off. Shorten the recipe and try again.",
+  shareWithoutNotes: "Share without notes",
+  brokenLink: "This link is broken",
+  brokenLinkHint: "It may have been cut off. Ask for it to be sent again.",
+  cannotOpenLink: "Can't open this link",
+  sharingUnavailableTitle: "Sharing isn't available",
+  linksUnsupported: "This browser is too old for share links. Update it and try again.",
+
+  // Paste and edit
+  newHeading: "New recipe",
+  editHeading: "Edit recipe",
+  titleLabel: "Recipe title",
+  pasteLabel: "Paste ingredients, one per line",
+  pastePlaceholder: "200 g flour\n2 eggs\nsalt to taste",
+  parse: "Parse",
+  ingredients: "Ingredients",
+  rowName: "Ingredient name",
+  rowAmount: "Amount",
+  rowUnit: "Unit",
+  rowAlso: "The same quantity in another unit",
+  rowAlsoAmount: "Second amount",
+  rowAlsoUnit: "Second unit",
+  rowHeading: "Group heading",
+  remove: "Remove",
+  addIngredient: "Add ingredient",
+  addToGroup: "Add ingredient to this group",
+  addHeading: "Add heading",
+  notesLabel: "Notes (method steps, optional)",
+  save: "Save recipe",
+  amountError: "Enter a number, a range like 2-3, or leave it empty.",
+  titleMissing: "Add a title before saving.",
+  noIngredients: "Add at least one ingredient before saving.",
+  unparsed: "Press Parse to add the pasted lines, or clear the box.",
+  discardTitle: "Discard your changes?",
+  discardBody: "Changes you haven't saved will be lost.",
+  discard: "Discard",
+
+  // Storage problems
+  saveFailedTitle: "Couldn't save",
+  saveFailed: "Browser storage is full or blocked. Your recipe is still on screen.",
+  readFailedTitle: "Couldn't read saved recipes",
+  readFailed: "Browser storage is blocked or damaged. Nothing has been changed.",
+  deleteFailedTitle: "Couldn't delete",
+  deleteFailed: "Browser storage is full or blocked.",
+};
+
+export type Messages = typeof en;
