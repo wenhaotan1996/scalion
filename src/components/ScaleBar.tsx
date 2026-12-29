@@ -10,9 +10,12 @@ const PRESETS = [
   { label: "3×", factor: 3 },
 ];
 
+/** Steps of 0.05 counted from ¼, so ½×, 1×, 2× and 3× can all be landed on exactly. */
+const SLIDER = { min: 0.25, max: 4, step: 0.05 };
+
 type Props = { factor: number; onChange: (factor: number) => void };
 
-/** Multiplier chips and a custom factor. Each replaces the factor; none stack. */
+/** Multiplier chips, a custom factor and a slider. Each replaces the factor; none stack. */
 export function ScaleBar({ factor, onChange }: Props) {
   const { messages } = useI18n();
   return (
@@ -35,6 +38,20 @@ export function ScaleBar({ factor, onChange }: Props) {
         aria-label={messages.customFactorLabel}
         className="min-h-touch w-24 rounded-full border border-line-strong bg-card px-3 text-center placeholder:text-ink-muted"
       />
+      <div className="flex w-full items-center gap-3 text-sm text-ink-muted">
+        <span aria-hidden>¼×</span>
+        {/* A factor outside the range, typed or from an amount, rests at the near end. */}
+        <input
+          type="range"
+          {...SLIDER}
+          value={factor}
+          onChange={(event) => onChange(Number(event.target.value))}
+          aria-label={messages.scaleSlider}
+          aria-valuetext={`${formatFactor(factor)}×`}
+          className="min-h-touch min-w-0 flex-1 cursor-pointer accent-primary"
+        />
+        <span aria-hidden>4×</span>
+      </div>
     </div>
   );
 }

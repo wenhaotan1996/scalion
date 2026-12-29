@@ -32,6 +32,7 @@ export const en = {
   multiply: "Multiply recipe",
   customFactor: "Custom",
   customFactorLabel: "Custom factor",
+  scaleSlider: "Scale slider",
   scaledTo: "Scaled to",
   reset: "Reset",
   notScaled: "not scaled",

@@ -31,6 +31,7 @@ export const zh: Messages = {
   multiply: "按倍数调整",
   customFactor: "自定义",
   customFactorLabel: "自定义倍数",
+  scaleSlider: "倍数滑块",
   scaledTo: "已调整为",
   reset: "复原",
   notScaled: "不随倍数变化",
