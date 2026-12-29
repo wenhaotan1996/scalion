@@ -9,6 +9,17 @@ export const zh: Messages = {
   back: "返回",
 
   // Home
+  homeTitle: "食谱用量，一调就好",
+  homeIntro: "改一个用量，其他配料按同样的比例自动调整。",
+  savedRecipes: "已保存的食谱",
+  stepAddTitle: "添加配料",
+  stepAdd: "每行一种粘贴进来，中英文都可以，也可以从照片识别。",
+  stepScaleTitle: "调整用量",
+  stepScale: "直接修改任意用量，或使用倍数按钮和滑块。",
+  stepKeepTitle: "保存与分享",
+  stepKeep: "食谱保存在此浏览器中。发送链接即可分享，无需账号。",
+
+  // Saved recipes
   newRecipe: "新建食谱",
   search: "搜索已保存的食谱",
   searchPlaceholder: "按名称搜索",
@@ -27,7 +38,7 @@ export const zh: Messages = {
   notFound: "找不到这个食谱",
   notFoundHint: "它可能已被删除，或保存在另一个浏览器中。",
   pageNotFound: "找不到这个页面",
-  goHome: "查看已保存的食谱",
+  goToRecipes: "查看已保存的食谱",
   multiply: "按倍数调整",
   customFactor: "自定义",
   customFactorLabel: "自定义倍数",

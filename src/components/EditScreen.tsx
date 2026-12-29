@@ -40,7 +40,7 @@ export function EditScreen() {
 
   return (
     <>
-      <AppHeader back="/" />
+      <AppHeader back="/recipes" />
       <main className={page}>
         {loaded.status === "missing" && <h1 className={heading}>{messages.notFound}</h1>}
         {loaded.status === "unreadable" && (
@@ -70,7 +70,7 @@ function Editor({ recipe }: { recipe?: Recipe }) {
   const [initial] = useState(() => snapshot(title, notes, rows));
 
   const dirty = pasted.trim() !== "" || snapshot(title, notes, rows) !== initial;
-  const back = recipe ? recipePath(recipe.id) : "/";
+  const back = recipe ? recipePath(recipe.id) : "/recipes";
 
   // Warns on reload, closing the tab and the browser's Back button.
   useEffect(() => {

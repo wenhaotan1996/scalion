@@ -71,7 +71,7 @@ export function RecipeScreen() {
 
   return (
     <>
-      <AppHeader back="/" />
+      <AppHeader back="/recipes" />
       <main className={page}>
         {(state.status === "saved" || state.status === "shared") && (
           // Keyed by content: saving a shared recipe keeps the factor, an edit resets it.
@@ -116,11 +116,11 @@ export function RecipeScreen() {
           <ErrorNotice title={messages.readFailedTitle}>{messages.readFailed}</ErrorNotice>
         )}
         {state.status === "missing" &&
-          empty(messages.notFound, messages.notFoundHint, "/", messages.goHome)}
+          empty(messages.notFound, messages.notFoundHint, "/recipes", messages.goToRecipes)}
         {state.status === "broken" &&
           empty(messages.brokenLink, messages.brokenLinkHint, "/edit", messages.newRecipe)}
         {state.status === "unsupported" &&
-          empty(messages.cannotOpenLink, messages.linksUnsupported, "/", messages.goHome)}
+          empty(messages.cannotOpenLink, messages.linksUnsupported, "/recipes", messages.goToRecipes)}
       </main>
     </>
   );

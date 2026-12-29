@@ -9,6 +9,17 @@ export const en = {
   back: "Back",
 
   // Home
+  homeTitle: "Scale any recipe",
+  homeIntro: "Change one amount and every other ingredient follows, in the same ratio.",
+  savedRecipes: "Saved recipes",
+  stepAddTitle: "Add ingredients",
+  stepAdd: "Paste them one per line, in English or Chinese, or read them from a photo.",
+  stepScaleTitle: "Scale",
+  stepScale: "Change any amount, or use the multiplier buttons and slider.",
+  stepKeepTitle: "Keep and share",
+  stepKeep: "Recipes are saved in this browser. Send one as a link, with no account.",
+
+  // Saved recipes
   newRecipe: "New recipe",
   search: "Search saved recipes",
   searchPlaceholder: "Search by title",
@@ -28,7 +39,7 @@ export const en = {
   notFound: "Recipe not found",
   notFoundHint: "It may have been deleted, or saved in another browser.",
   pageNotFound: "Page not found",
-  goHome: "Go to saved recipes",
+  goToRecipes: "Go to saved recipes",
   multiply: "Multiply recipe",
   customFactor: "Custom",
   customFactorLabel: "Custom factor",

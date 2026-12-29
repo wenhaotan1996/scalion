@@ -13,8 +13,8 @@ export function NotFoundScreen() {
       <main className={page}>
         <div className="flex flex-col items-center gap-3 pt-12 text-center">
           <h1 className={heading}>{messages.pageNotFound}</h1>
-          <a href={link("/")} className={buttons.primary}>
-            {messages.goHome}
+          <a href={link("/recipes")} className={buttons.primary}>
+            {messages.goToRecipes}
           </a>
         </div>
       </main>
