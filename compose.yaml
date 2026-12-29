@@ -3,9 +3,9 @@
 # Docker network they share. See README, "Docker".
 
 services:
-  recipe-calculator:
+  scalion:
     image: ${IMAGE:-your-name/scalion:latest}
-    container_name: recipe-calculator
+    container_name: scalion
     restart: unless-stopped
     networks: [proxy]
     # Keeps this app from crowding its neighbours.

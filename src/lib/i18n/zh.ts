@@ -3,7 +3,7 @@
 import type { Messages } from "./en";
 
 export const zh: Messages = {
-  appName: "食谱计算器",
+  appName: "举一反餐",
   dateLocale: "zh-CN",
   language: "语言",
   back: "返回",

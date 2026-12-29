@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Values from the Recipe Calculator design system (tokens.json). */
+/* Values from the Scalion design system (tokens.json). */
 :root {
   color-scheme: light dark;
   --paper: #fbf6ee;

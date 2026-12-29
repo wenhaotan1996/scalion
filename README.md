@@ -1,4 +1,4 @@
-# Recipe Calculator
+# Scalion (举一反餐)
 
 Paste an ingredient list in English or Chinese, change one amount, and the rest follow.
 An ingredient list can also be read from a photo, on the device.
@@ -33,8 +33,8 @@ the base images, packages and fonts.
 To try it on your own machine:
 
 ```
-docker build --load -t recipe-calculator .
-docker run --rm -p 8080:80 recipe-calculator    # http://localhost:8080
+docker build --load -t scalion .
+docker run --rm -p 8080:80 scalion    # http://localhost:8080
 ```
 
 ### On the EC2 server
@@ -60,7 +60,7 @@ nginx container that serves the others.
 
    It has to be a network you created, not Docker's default `bridge`, or nginx cannot find the app by
    name. If there is none: `docker network create proxy`, then `docker network connect proxy <nginx container>`.
-4. Add `deploy/proxy-recipe-calculator.conf` to that nginx with your subdomain, and reload it
+4. Add `deploy/proxy-scalion.conf` to that nginx with your subdomain, and reload it
    (`docker exec <nginx container> nginx -t`, then `nginx -s reload` the same way).
 
 To update later, build and push again, then on the server run `docker compose pull` and

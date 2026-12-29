@@ -3,7 +3,7 @@
 const count = (n: number) => (n === 1 ? "1 ingredient" : `${n} ingredients`);
 
 export const en = {
-  appName: "Recipe Calculator",
+  appName: "Scalion",
   dateLocale: "en-GB",
   language: "Language",
   back: "Back",
