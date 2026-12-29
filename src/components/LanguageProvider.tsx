@@ -2,9 +2,22 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Messages } from "@/lib/i18n/en";
-import { dictionaries, LANGUAGE_KEY, pickLanguage, type Language } from "@/lib/i18n/language";
+import {
+  dictionaries,
+  LANGUAGE_KEY,
+  LANGUAGE_PARAM,
+  pickLanguage,
+  withLanguage,
+  type Language,
+} from "@/lib/i18n/language";
 
-type I18n = { language: Language; messages: Messages; setLanguage: (language: Language) => void };
+type I18n = {
+  language: Language;
+  messages: Messages;
+  setLanguage: (language: Language) => void;
+  /** An in-app path that keeps the current language. */
+  link: (path: string) => string;
+};
 
 const Context = createContext<I18n | null>(null);
 
@@ -28,19 +41,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>();
 
   useEffect(() => {
-    const load = () => setLanguage(pickLanguage(readSaved(), navigator.languages));
-    load();
-    // Pick up a change made on another page or tab.
-    window.addEventListener("pageshow", load);
-    window.addEventListener("storage", load);
-    return () => {
-      window.removeEventListener("pageshow", load);
-      window.removeEventListener("storage", load);
-    };
+    const address = new URLSearchParams(window.location.search).get(LANGUAGE_PARAM);
+    setLanguage(pickLanguage([address, readSaved(), ...navigator.languages]));
   }, []);
 
+  // The address always says which language is showing.
   useEffect(() => {
-    if (language) document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+    if (!language) return;
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+    const { pathname, search, hash } = window.location;
+    window.history.replaceState(null, "", withLanguage(pathname + search + hash, language));
   }, [language]);
 
   // Rendered here, not as page metadata, so that the tab's title follows the language.
@@ -60,7 +70,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   return (
     <>
       {title}
-      <Context.Provider value={{ language, messages: dictionaries[language], setLanguage: choose }}>
+      <Context.Provider
+        value={{
+          language,
+          messages: dictionaries[language],
+          setLanguage: choose,
+          link: (path) => withLanguage(path, language),
+        }}
+      >
         {children}
       </Context.Provider>
     </>

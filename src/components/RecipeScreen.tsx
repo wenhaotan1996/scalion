@@ -21,7 +21,7 @@ type State =
  * its original amounts, and a shared one is stored only when Save is pressed.
  */
 export function RecipeScreen() {
-  const { messages } = useI18n();
+  const { messages, link } = useI18n();
   const [state, setState] = useState<State>({ status: "loading" });
 
   const load = useCallback(async () => {
@@ -52,7 +52,7 @@ export function RecipeScreen() {
     try {
       const { recipe, existed } = saveShared(browserStorage, shared);
       // From here on this is a saved recipe, also after a reload.
-      window.history.replaceState(null, "", `/recipe?id=${encodeURIComponent(recipe.id)}`);
+      window.history.replaceState(null, "", link(`/recipe?id=${encodeURIComponent(recipe.id)}`));
       setState({ status: "saved", recipe, justSaved: existed ? "existing" : "new" });
     } catch {
       setState({ status: "shared", recipe: shared, saveFailed: true });
@@ -63,7 +63,7 @@ export function RecipeScreen() {
     <div className="flex flex-col items-center gap-3 pt-12 text-center">
       <h1 className={heading}>{title}</h1>
       <p className="text-ink-muted">{hint}</p>
-      <a href={href} className={buttons.primary}>
+      <a href={link(href)} className={buttons.primary}>
         {action}
       </a>
     </div>
@@ -99,7 +99,7 @@ export function RecipeScreen() {
                       />
                     )}
                     <a
-                      href={`/edit?id=${encodeURIComponent(state.recipe.id)}`}
+                      href={link(`/edit?id=${encodeURIComponent(state.recipe.id)}`)}
                       className={buttons.secondary}
                     >
                       {messages.edit}

@@ -65,6 +65,16 @@ export const en = {
   pasteLabel: "Paste ingredients, one per line",
   pastePlaceholder: "200 g flour\n2 eggs\nsalt to taste",
   parse: "Parse",
+  photoAdd: "Add from a photo",
+  photoHint:
+    "For printed text. The photo stays on your device. The first use downloads a few MB.",
+  photoPreparing: "Getting ready…",
+  photoReading: "Reading the photo…",
+  photoAdded:
+    "Text added below. Check the amounts against the photo, especially fractions like ½, and delete extra lines. Then press Parse.",
+  photoAlt: "Your photo",
+  photoNoText: "No text found. Try a sharper photo, taken straight on.",
+  photoFailed: "Couldn't read that photo. Try again or another one, or type the ingredients.",
   ingredients: "Ingredients",
   rowName: "Ingredient name",
   rowAmount: "Amount",

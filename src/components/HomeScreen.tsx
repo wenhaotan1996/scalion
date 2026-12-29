@@ -21,7 +21,7 @@ function meta(recipe: Recipe, messages: Messages) {
 }
 
 export function HomeScreen() {
-  const { messages } = useI18n();
+  const { messages, link } = useI18n();
   /** undefined until storage has been read, which only happens in the browser. */
   const [recipes, setRecipes] = useState<Recipe[]>();
   const [readFailed, setReadFailed] = useState(false);
@@ -78,7 +78,7 @@ export function HomeScreen() {
           <div className="flex flex-col items-center gap-3 pt-12 pb-6 text-center">
             <h1 className={heading}>{messages.noRecipes}</h1>
             <p className="text-ink-muted">{messages.noRecipesHint}</p>
-            <a href="/edit" className={buttons.primary}>
+            <a href={link("/edit")} className={buttons.primary}>
               {messages.newRecipe}
             </a>
           </div>
@@ -86,7 +86,7 @@ export function HomeScreen() {
 
         {recipes && recipes.length > 0 && (
           <>
-            <a href="/edit" className={buttons.primary}>
+            <a href={link("/edit")} className={buttons.primary}>
               {messages.newRecipe}
             </a>
             <input
@@ -106,7 +106,7 @@ export function HomeScreen() {
               {found.map((recipe) => (
                 <li key={recipe.id} className={`${card} flex items-center gap-3`}>
                   <a
-                    href={`/recipe?id=${encodeURIComponent(recipe.id)}`}
+                    href={link(`/recipe?id=${encodeURIComponent(recipe.id)}`)}
                     className="min-h-touch min-w-0 flex-1"
                   >
                     <span className="block font-display text-lg leading-6 font-semibold break-keep wrap-anywhere">

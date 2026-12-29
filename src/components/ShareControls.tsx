@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "./LanguageProvider";
+import { withLanguage } from "@/lib/i18n/language";
 import { formatFactor, isOriginal } from "@/lib/recipe/scale";
 import {
   encodeRecipe,
@@ -17,7 +18,7 @@ type Result = "copied" | "manual" | "tooLong";
 
 /** The Share button. A link always carries the original amounts. */
 export function ShareControls({ recipe, factor }: { recipe: SharedRecipe; factor: number }) {
-  const { messages } = useI18n();
+  const { messages, language } = useI18n();
   const [links, setLinks] = useState<Links>();
   const [result, setResult] = useState<Result>();
   const [url, setUrl] = useState("");
@@ -26,16 +27,18 @@ export function ShareControls({ recipe, factor }: { recipe: SharedRecipe; factor
   useEffect(() => {
     if (!linksSupported()) return;
     let current = true;
-    const base = `${window.location.origin}/recipe?r=`;
+    // The link opens in the language it was shared from.
+    const address = (data: string) =>
+      window.location.origin + withLanguage(`/recipe?r=${data}`, language);
     Promise.all([encodeRecipe(recipe), encodeRecipe({ ...recipe, notes: "" })]).then(
       ([full, withoutNotes]) => {
-        if (current) setLinks({ full: base + full, withoutNotes: base + withoutNotes });
+        if (current) setLinks({ full: address(full), withoutNotes: address(withoutNotes) });
       },
     );
     return () => {
       current = false;
     };
-  }, [recipe]);
+  }, [recipe, language]);
 
   function copy(link: string) {
     const manual = () => setResult("manual");

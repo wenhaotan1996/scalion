@@ -12,7 +12,7 @@ type Props = {
 };
 
 export function AppHeader({ back, onBack }: Props) {
-  const { messages } = useI18n();
+  const { messages, link } = useI18n();
 
   return (
     <header className="border-b border-line bg-card">
@@ -22,7 +22,7 @@ export function AppHeader({ back, onBack }: Props) {
         ) : (
           // Plain links load a new document, so the browser can warn about unsaved changes.
           <a
-            href={back}
+            href={link(back)}
             className={`${buttons.ghost} -ml-3`}
             onClick={(event) => {
               if (onBack && !onBack()) event.preventDefault();
