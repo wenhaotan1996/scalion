@@ -1,0 +1,22 @@
+# Runs the app on a shared server, behind the nginx container that already serves
+# the other apps. No port is published: only that proxy can reach it, over a
+# Docker network they share. See README, "Docker".
+
+services:
+  recipe-calculator:
+    image: ${IMAGE:-your-name/scalion:latest}
+    container_name: recipe-calculator
+    restart: unless-stopped
+    networks: [proxy]
+    # Keeps this app from crowding its neighbours.
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy}

@@ -1,0 +1,13 @@
+.git
+.claude
+node_modules
+.next
+out
+public/ocr
+*.tsbuildinfo
+next-env.d.ts
+.env*
+Dockerfile
+.dockerignore
+compose.yaml
+deploy
