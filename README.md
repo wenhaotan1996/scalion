@@ -43,12 +43,11 @@ It runs as one app among several: on an ARM (Graviton) instance, on its own subd
 nginx container that serves the others.
 
 1. Point the subdomain's DNS record at the server.
-2. Build for ARM and push to your registry (`--load` keeps a copy on your machine, which some
-   Docker builders otherwise do not):
+2. Build for ARM (set in `compose.yaml`) and push to your registry:
 
    ```
-   docker build --platform linux/arm64 --load -t your-name/scalion:latest .
-   docker push your-name/scalion:latest
+   docker compose build
+   docker compose push
    ```
 
 3. Copy `compose.yaml` to the server. Find the network your nginx container is on with

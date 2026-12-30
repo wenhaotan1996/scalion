@@ -5,6 +5,11 @@
 services:
   scalion:
     image: ${IMAGE:-your-name/scalion:latest}
+    # For `docker compose build`, on the machine that has the source. The server
+    # only needs the image above. Built for the server's ARM processor.
+    build:
+      context: .
+      platforms: [linux/arm64]
     container_name: scalion
     restart: unless-stopped
     networks: [proxy]
