@@ -17,6 +17,9 @@ export const field =
 
 export const page = "mx-auto flex max-w-[640px] flex-col gap-4 p-4 pb-12";
 
+/** For the front page only; every other screen keeps to the 640px column. */
+export const widePage = "mx-auto w-full max-w-[1120px] px-4 sm:px-8";
+
 export const title =
   "font-display text-[32px] leading-[38px] font-bold break-keep wrap-anywhere";
 

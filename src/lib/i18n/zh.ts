@@ -9,15 +9,24 @@ export const zh: Messages = {
   back: "返回",
 
   // Home
-  homeTitle: "食谱用量，一调就好",
+  homeTitle: "饭加倍，蛋也加倍",
   homeIntro: "改一个用量，其他配料按同样的比例自动调整。",
   savedRecipes: "已保存的食谱",
-  stepAddTitle: "添加配料",
-  stepAdd: "每行一种粘贴进来，中英文都可以，也可以从照片识别。",
-  stepScaleTitle: "调整用量",
-  stepScale: "直接修改任意用量，或使用倍数按钮和滑块。",
-  stepKeepTitle: "保存与分享",
-  stepKeep: "食谱保存在此浏览器中。发送链接即可分享，无需账号。",
+  sampleTitle: "蛋炒饭",
+  sampleItems: {
+    rice: { name: "米饭", unit: "克" },
+    eggs: { name: "鸡蛋", unit: "个" },
+    scallions: { name: "葱", unit: "根" },
+    soy: { name: "生抽", unit: "汤匙" },
+  },
+  originalAmounts: "原始用量",
+  scaledFrom: (amount) => `原为 ${amount}`,
+  notDrawn: (count) => `还有 ${count} 份`,
+  pasteTitle: "原样粘贴就行",
+  pasteBody: "配料每行一种，中英文都可以，也可以从照片识别。",
+  keepBody: "食谱保存在此浏览器中。发送链接即可分享，无需账号。",
+  youPaste: "粘贴进来",
+  youGet: "自动整理",
 
   // Saved recipes
   newRecipe: "新建食谱",

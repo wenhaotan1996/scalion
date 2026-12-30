@@ -9,15 +9,24 @@ export const en = {
   back: "Back",
 
   // Home
-  homeTitle: "Scale any recipe",
+  homeTitle: "Twice the rice, twice the eggs",
   homeIntro: "Change one amount and every other ingredient follows, in the same ratio.",
   savedRecipes: "Saved recipes",
-  stepAddTitle: "Add ingredients",
-  stepAdd: "Paste them one per line, in English or Chinese, or read them from a photo.",
-  stepScaleTitle: "Scale",
-  stepScale: "Change any amount, or use the multiplier buttons and slider.",
-  stepKeepTitle: "Keep and share",
-  stepKeep: "Recipes are saved in this browser. Send one as a link, with no account.",
+  sampleTitle: "Egg fried rice",
+  sampleItems: {
+    rice: { name: "Cooked rice", unit: "g" },
+    eggs: { name: "Eggs", unit: "" },
+    scallions: { name: "Scallions", unit: "" },
+    soy: { name: "Soy sauce", unit: "tbsp" },
+  },
+  originalAmounts: "Original amounts",
+  scaledFrom: (amount: string) => `from ${amount}`,
+  notDrawn: (count: number) => `+${count} more`,
+  pasteTitle: "Paste it as it is",
+  pasteBody: "Paste ingredients one per line, in English or Chinese, or read them from a photo.",
+  keepBody: "Recipes are saved in this browser. Send one as a link, with no account.",
+  youPaste: "You paste",
+  youGet: "You get",
 
   // Saved recipes
   newRecipe: "New recipe",
