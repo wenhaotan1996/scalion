@@ -27,6 +27,7 @@ export const en = {
   keepBody: "Recipes are saved in this browser. Send one as a link, with no account.",
   youPaste: "You paste",
   youGet: "You get",
+  pasteSample: "300g flour\n2 eggs\n1 1/2 tbsp soy sauce\nsalt to taste",
 
   // Saved recipes
   newRecipe: "New recipe",

@@ -27,6 +27,7 @@ export const zh: Messages = {
   keepBody: "食谱保存在此浏览器中。发送链接即可分享，无需账号。",
   youPaste: "粘贴进来",
   youGet: "自动整理",
+  pasteSample: "300g flour\n两个鸡蛋\n1 1/2 tbsp soy sauce\nsalt to taste",
 
   // Saved recipes
   newRecipe: "新建食谱",

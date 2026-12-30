@@ -7,13 +7,11 @@ import { KitchenCounter } from "./KitchenCounter";
 import { useI18n } from "./LanguageProvider";
 import { buttons, card, title, widePage } from "./styles";
 
-/** Mixed languages, spacing and fractions on purpose: the result beside it is really parsed. */
-const pasted = "300g flour\n两个鸡蛋\n1 1/2 tbsp soy sauce\nsalt to taste";
-const parsed = parseRecipeText(pasted).filter((row) => row.kind === "ingredient");
-
 /** The front page: a sample recipe to scale, the two ways in, and what can be pasted. */
 export function HomeScreen() {
   const { messages, link } = useI18n();
+  // The sample is really parsed, so the result beside it is what the app would make of it.
+  const parsed = parseRecipeText(messages.pasteSample).filter((row) => row.kind === "ingredient");
 
   return (
     <>
@@ -47,7 +45,7 @@ export function HomeScreen() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-lg bg-well p-5">
               <h3 className="pb-2 text-sm font-bold text-ink-muted">{messages.youPaste}</h3>
-              <p className="leading-[44px] whitespace-pre-line">{pasted}</p>
+              <p className="leading-[44px] whitespace-pre-line">{messages.pasteSample}</p>
             </div>
             <div className={`${card} p-5!`}>
               <h3 className="pb-2 text-sm font-bold text-ink-muted">{messages.youGet}</h3>
