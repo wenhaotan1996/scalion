@@ -4,7 +4,8 @@
 
 services:
   scalion:
-    image: ${IMAGE:-your-name/scalion:latest}
+    # Set IMAGE in a .env file beside this one.
+    image: ${IMAGE:?Set IMAGE to your image name, for example in .env}
     # For `docker compose build`, on the machine that has the source. The server
     # only needs the image above. Built for the server's ARM processor.
     build:

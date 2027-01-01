@@ -86,15 +86,20 @@ This setup runs Scalion on an ARM (Graviton) EC2 instance, on its own subdomain,
 container that also serves other apps.
 
 1. Point the subdomain's DNS record at the server.
-2. Build the ARM image and push it to your registry. The image name is set in `compose.yaml` and can
-   be overridden with the `IMAGE` variable.
+2. Put your image name in a `.env` file beside `compose.yaml`. Git ignores this file.
+
+   ```
+   IMAGE=<registry user>/<repository>:<tag>
+   ```
+
+   Then build the ARM image and push it to your registry:
 
    ```
    docker compose build
    docker compose push
    ```
 
-3. Copy `compose.yaml` to the server. Find the network your nginx container is on:
+3. Copy `compose.yaml` and `.env` to the server. Find the network your nginx container is on:
 
    ```
    docker inspect <nginx container> -f '{{json .NetworkSettings.Networks}}'
@@ -122,8 +127,8 @@ container that also serves other apps.
    ```
 
 To update, build and push again, then run `docker compose pull` and `docker compose up -d` on the
-server with the same settings. To keep `PROXY_NETWORK` between runs, put it in a `.env` file beside
-`compose.yaml`. A private registry requires `docker login` on the server first.
+server with the same settings. To keep `PROXY_NETWORK` between runs, add it to the same `.env` file.
+A private registry requires `docker login` on the server first.
 
 ### Before going live
 
