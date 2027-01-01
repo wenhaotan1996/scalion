@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "./LanguageProvider";
 import type { Recipe } from "@/lib/recipe/types";
 import { decodeRecipe, linkContent, linksSupported, type SharedRecipe } from "@/lib/share/codec";
+import { decodeLegacyRecipe } from "@/lib/share/legacy";
 import { browserStorage, getRecipe, saveShared } from "@/lib/storage/recipes";
 import { AppHeader } from "./AppHeader";
 import { ErrorNotice, Notice } from "./Notice";
@@ -17,8 +18,9 @@ type State =
   | { status: "shared"; recipe: SharedRecipe; saveFailed?: boolean };
 
 /**
- * A recipe from storage (`?id=`) or from a share link (`?r=`). It always opens at
- * its original amounts, and a shared one is stored only when Save is pressed.
+ * A recipe from storage (`?id=`) or from a share link (`?r=`, or `?ingredients=` in
+ * links from the previous version). It always opens at its original amounts, and a
+ * shared one is stored only when Save is pressed.
  */
 export function RecipeScreen() {
   const { messages, link } = useI18n();
@@ -30,6 +32,12 @@ export function RecipeScreen() {
     if (shared !== null) {
       if (!linksSupported()) return setState({ status: "unsupported" });
       const recipe = await decodeRecipe(shared);
+      return setState(recipe ? { status: "shared", recipe } : { status: "broken" });
+    }
+
+    const legacy = params.get("ingredients");
+    if (legacy !== null) {
+      const recipe = decodeLegacyRecipe(legacy);
       return setState(recipe ? { status: "shared", recipe } : { status: "broken" });
     }
 
