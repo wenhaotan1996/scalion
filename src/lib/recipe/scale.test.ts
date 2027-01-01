@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { parseAmountField } from "./draft";
 import { parseLine, parseRecipeText } from "./parser";
 import {
   formatAmount,
@@ -6,6 +7,7 @@ import {
   parseAmountInput,
   scaledAlsoAmount,
   scaledAmount,
+  scaleRows,
 } from "./scale";
 import type { Ingredient } from "./types";
 
@@ -68,6 +70,44 @@ describe("scaling", () => {
 
   it.each(["salt to taste", "盐 适量"])("leaves %s alone", (line) => {
     expect(scaledAmount(ingredient(line), 3)).toBe("");
+  });
+});
+
+describe("scaled amounts as the new originals", () => {
+  const rows = parseRecipeText(
+    "Dough:\n100 g flour\n1/2 tsp salt\n2-3 cloves garlic\n2 cups (250 g) sugar\n盐 适量",
+  );
+  const shown = (list: typeof rows, factor: number) =>
+    list.map((row) =>
+      row.kind === "heading" ? row.text : [scaledAmount(row, factor), scaledAlsoAmount(row, factor)],
+    );
+
+  it.each([0.5, 4 / 3, 2])("shows at 1× what %s× showed", (factor) => {
+    expect(shown(scaleRows(rows, factor), 1)).toEqual(shown(rows, factor));
+  });
+
+  it("keeps full precision, so scaling on does not add up rounding", () => {
+    expect(shown(scaleRows(rows, 4 / 3), 3)).toEqual(shown(rows, 4));
+  });
+
+  it("stores no floating-point noise", () => {
+    const [row] = scaleRows([ingredient("0.1 g yeast")], 3);
+    expect(row).toMatchObject({ amount: 0.3, amountText: "0.3" });
+  });
+
+  it("writes amounts the editor can read back", () => {
+    for (const row of scaleRows(rows, 4 / 3)) {
+      if (row.kind === "ingredient" && row.amountText !== undefined) {
+        expect(parseAmountField(row.amountText)).not.toBeNull();
+      }
+    }
+  });
+
+  it("leaves the given rows and 1× alone", () => {
+    const before = structuredClone(rows);
+    scaleRows(rows, 2);
+    expect(rows).toEqual(before);
+    expect(scaleRows(rows, 1)).toBe(rows);
   });
 });
 

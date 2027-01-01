@@ -21,7 +21,8 @@ slider and a custom factor.
 | <img src="docs/images/recipe-original.png" width="320" alt="Braised pork with eggs at its original amounts, with 4 eggs and 500 g of pork belly"> | <img src="docs/images/recipe-scaled.png" width="320" alt="The same recipe scaled to 1.5×, with 6 eggs and 750 g of pork belly"> |
 
 Ranges scale at both ends, and "salt to taste" is left alone. Every result is calculated from the
-original amounts, so rounding errors never build up.
+original amounts, so rounding errors never build up. If the new amounts suit
+you better, one button makes them the recipe's defaults.
 
 ## Paste it, or take a photo
 

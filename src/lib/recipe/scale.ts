@@ -5,7 +5,7 @@
 
 import { normalize } from "./normalize";
 import { matchQuantity } from "./numbers";
-import type { Ingredient } from "./types";
+import type { Ingredient, Row } from "./types";
 
 export const isOriginal = (factor: number) => Math.abs(factor - 1) < 1e-9;
 
@@ -37,6 +37,34 @@ export function scaledAlsoAmount(row: Ingredient, factor: number): string {
   const amount =
     isOriginal(factor) && also.text !== undefined ? also.text : formatAmount(also.amount * factor);
   return `${amount} ${also.unit}`;
+}
+
+/** Drops floating-point noise, so 0.1 × 3 is stored as 0.3. */
+const multiplied = (value: number, factor: number) => Number((value * factor).toPrecision(12));
+
+/**
+ * The rows with their scaled amounts as the new originals. The numbers keep their
+ * precision; at 1x each line shows the same rounded text it showed when scaled.
+ */
+export function scaleRows(rows: Row[], factor: number): Row[] {
+  if (isOriginal(factor)) return rows;
+  return rows.map((row) => {
+    if (row.kind === "heading" || row.amount === null) return row;
+    const { amountMax, alsoAmount } = row;
+    return {
+      ...row,
+      amount: multiplied(row.amount, factor),
+      amountText: scaledAmount(row, factor),
+      ...(amountMax !== undefined && { amountMax: multiplied(amountMax, factor) }),
+      ...(alsoAmount && {
+        alsoAmount: {
+          amount: multiplied(alsoAmount.amount, factor),
+          unit: alsoAmount.unit,
+          text: formatAmount(alsoAmount.amount * factor),
+        },
+      }),
+    };
+  });
 }
 
 /**

@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "./LanguageProvider";
 import type { Recipe } from "@/lib/recipe/types";
+import { isOriginal, scaleRows } from "@/lib/recipe/scale";
 import { decodeRecipe, linkContent, linksSupported, type SharedRecipe } from "@/lib/share/codec";
 import { decodeLegacyRecipe } from "@/lib/share/legacy";
-import { browserStorage, getRecipe, saveShared } from "@/lib/storage/recipes";
+import { browserStorage, getRecipe, saveRecipe, saveShared } from "@/lib/storage/recipes";
 import { AppHeader } from "./AppHeader";
 import { ErrorNotice, Notice } from "./Notice";
 import { RecipeView } from "./RecipeView";
@@ -14,7 +15,14 @@ import { buttons, heading, page } from "./styles";
 
 type State =
   | { status: "loading" | "missing" | "unreadable" | "broken" | "unsupported" }
-  | { status: "saved"; recipe: Recipe; justSaved?: "new" | "existing" }
+  | {
+      status: "saved";
+      recipe: Recipe;
+      justSaved?: "new" | "existing";
+      /** The recipe before its default amounts were replaced, for Undo. */
+      previous?: Recipe;
+      saveFailed?: boolean;
+    }
   | { status: "shared"; recipe: SharedRecipe; saveFailed?: boolean };
 
 /**
@@ -67,6 +75,15 @@ export function RecipeScreen() {
     }
   }
 
+  /** Overwrites the saved recipe. With `previous`, the change can be undone. */
+  function replace(current: Recipe, next: Recipe, previous?: Recipe) {
+    try {
+      setState({ status: "saved", recipe: saveRecipe(browserStorage, next), previous });
+    } catch {
+      setState({ status: "saved", recipe: current, saveFailed: true });
+    }
+  }
+
   const empty = (title: string, hint: string, href: string, action: string) => (
     <div className="flex flex-col items-center gap-3 pt-12 text-center">
       <h1 className={heading}>{title}</h1>
@@ -88,15 +105,26 @@ export function RecipeScreen() {
             {...state.recipe}
             actions={(factor) => (
               <>
+                {state.saveFailed && (
+                  <ErrorNotice title={messages.saveFailedTitle}>{messages.saveFailed}</ErrorNotice>
+                )}
                 {state.status === "shared" ? (
                   <>
                     <p className="text-center text-ink-muted">{messages.sharedHint}</p>
-                    {state.saveFailed && (
-                      <ErrorNotice title={messages.saveFailedTitle}>{messages.saveFailed}</ErrorNotice>
-                    )}
                     <button type="button" className={buttons.primary} onClick={() => save(state.recipe)}>
                       {messages.save}
                     </button>
+                    {!isOriginal(factor) && (
+                      <button
+                        type="button"
+                        className={buttons.secondary}
+                        onClick={() =>
+                          save({ ...state.recipe, rows: scaleRows(state.recipe.rows, factor) })
+                        }
+                      >
+                        {messages.saveScaled}
+                      </button>
+                    )}
                   </>
                 ) : (
                   <>
@@ -105,6 +133,32 @@ export function RecipeScreen() {
                         tone="success"
                         title={state.justSaved === "new" ? messages.saved : messages.alreadySaved}
                       />
+                    )}
+                    {state.previous && (
+                      <Notice tone="success" title={messages.defaultUpdated}>
+                        <button
+                          type="button"
+                          className={`${buttons.secondary} mt-2 flex w-full`}
+                          onClick={() => replace(state.recipe, state.previous!)}
+                        >
+                          {messages.undo}
+                        </button>
+                      </Notice>
+                    )}
+                    {!isOriginal(factor) && (
+                      <button
+                        type="button"
+                        className={buttons.primary}
+                        onClick={() =>
+                          replace(
+                            state.recipe,
+                            { ...state.recipe, rows: scaleRows(state.recipe.rows, factor) },
+                            state.recipe,
+                          )
+                        }
+                      >
+                        {messages.makeDefault}
+                      </button>
                     )}
                     <a
                       href={link(`/edit?id=${encodeURIComponent(state.recipe.id)}`)}
