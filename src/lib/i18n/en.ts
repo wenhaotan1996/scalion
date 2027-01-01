@@ -10,7 +10,8 @@ export const en = {
 
   // Home
   homeTitle: "Twice the rice, twice the eggs",
-  homeIntro: "Change one amount and every other ingredient follows, in the same ratio.",
+  homeIntro:
+    "Change one amount and every other ingredient follows, in the same ratio.",
   savedRecipes: "Saved recipes",
   sampleTitle: "Egg fried rice",
   sampleItems: {
@@ -23,8 +24,10 @@ export const en = {
   scaledFrom: (amount: string) => `from ${amount}`,
   notDrawn: (count: number) => `+${count} more`,
   pasteTitle: "Paste it as it is",
-  pasteBody: "Paste ingredients one per line, in English or Chinese, or read them from a photo.",
-  keepBody: "Recipes are saved in this browser. Send one as a link, with no account.",
+  pasteBody:
+    "Paste ingredients one per line, in English or Chinese, or read them from a photo.",
+  keepBody:
+    "Recipes are saved in this browser. Send one as a link, with no account.",
   youPaste: "You paste",
   youGet: "You get",
   pasteSample: "300g flour\n2 eggs\n1 1/2 tbsp soy sauce\nsalt to taste",
@@ -36,7 +39,8 @@ export const en = {
   noRecipes: "No saved recipes yet",
   noRecipesHint: "Paste an ingredient list to start your first one.",
   noMatch: "No recipes match",
-  savedMeta: (ingredients: number, date: string) => `${count(ingredients)} · Updated ${date}`,
+  savedMeta: (ingredients: number, date: string) =>
+    `${count(ingredients)} · Updated ${date}`,
   delete: "Delete",
   deleteLabel: (title: string) => `Delete ${title}`,
   deleteTitle: "Delete this recipe?",
@@ -66,19 +70,22 @@ export const en = {
   saved: "Saved to this browser",
   alreadySaved: "Already in your saved recipes",
   sharesOriginalTitle: "Sharing original amounts",
-  sharesOriginal: (factor: string) => `The link does not include your ${factor}× scaling.`,
+  sharesOriginal: (factor: string) =>
+    `The link does not include your ${factor}× scaling.`,
   linkCopied: "Link copied",
   linkCopiedHint: "Anyone with it can open this recipe.",
   copyManually: "Copy this link",
   tooLongTitle: "This link is too long",
-  tooLongDropNotes: "Some apps would cut it off. You can share it without the notes.",
+  tooLongDropNotes:
+    "Some apps would cut it off. You can share it without the notes.",
   tooLong: "Some apps would cut it off. Shorten the recipe and try again.",
   shareWithoutNotes: "Share without notes",
   brokenLink: "This link is broken",
   brokenLinkHint: "It may have been cut off. Ask for it to be sent again.",
   cannotOpenLink: "Can't open this link",
   sharingUnavailableTitle: "Sharing isn't available",
-  linksUnsupported: "This browser is too old for share links. Update it and try again.",
+  linksUnsupported:
+    "This browser is too old for share links. Update it and try again.",
 
   // Paste and edit
   newHeading: "New recipe",
@@ -96,7 +103,8 @@ export const en = {
     "Text added below. Check the amounts against the photo, especially fractions like ½, and delete extra lines. Then press Parse.",
   photoAlt: "Your photo",
   photoNoText: "No text found. Try a sharper photo, taken straight on.",
-  photoFailed: "Couldn't read that photo. Try again or another one, or type the ingredients.",
+  photoFailed:
+    "Couldn't read that photo. Try again or another one, or type the ingredients.",
   ingredients: "Ingredients",
   rowName: "Ingredient name",
   rowAmount: "Amount",
@@ -121,9 +129,11 @@ export const en = {
 
   // Storage problems
   saveFailedTitle: "Couldn't save",
-  saveFailed: "Browser storage is full or blocked. Your recipe is still on screen.",
+  saveFailed:
+    "Browser storage is full or blocked. Your recipe is still on screen.",
   readFailedTitle: "Couldn't read saved recipes",
-  readFailed: "Browser storage is blocked or damaged. Nothing has been changed.",
+  readFailed:
+    "Browser storage is blocked or damaged. Nothing has been changed.",
   deleteFailedTitle: "Couldn't delete",
   deleteFailed: "Browser storage is full or blocked.",
 };
